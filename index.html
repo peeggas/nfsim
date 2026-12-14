@@ -9,23 +9,25 @@
 <style>
 /* Tema Linen Stone (fondo blanco a pedido). Tarjetas con radio 1rem. */
 :root{
-  --paper:#ffffff;
-  --surface:#f4efe4;
-  --ink:#1e1e1e;
-  --ink-muted:#cfc8b8;
-  --muted:#5e5a52;
-  --line:#d2cbbb;
-  --primary:#2e2e2e;
-  --primary-fg:#e6e4d7;
-  --card:#0E4A3D;
-  --accent:#0E7C5F;
-  --accent-dark:#0A6850;
+  --paper:#f1f1f1;
+  --surface:#eef2f5;
+  --ink:#000000;
+  --ink-muted:#d4dadb;
+  --muted:#000000;
+  --line:#d4dadb;
+  --primary:#4288c9;
+  --primary-fg:#ffffff;
+  --card:#f5f8fa;
+  --accent:#4288c9;
+  --accent-dark:#3065b0;
   --star:#F2B01E;
   --danger:#B42318;
   color-scheme:light;
 }
+
 *{box-sizing:border-box}
 html,body{margin:0}
+html{scroll-behavior:smooth}
 body{
   background:var(--paper);color:var(--ink);
   font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -44,7 +46,17 @@ ul{margin:0;padding:0;list-style:none}
 a{color:inherit}
 button{font:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+button,a{-webkit-tap-highlight-color:transparent}
+.btn,.ghost,.fab,.tube a,.qty button,.plans-controls button{
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn:active,.ghost:active,.fab:active,.plans-controls button:active{transform:scale(.97)}
+.skip-link{position:fixed;top:12px;left:12px;z-index:1000;padding:10px 16px;border-radius:999px;background:#000;color:#fff;text-decoration:none;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+.scroll-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;pointer-events:none;background:rgba(66,136,201,.12)}
+.scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#3065b0,#4288c9,#87a7f5);transform:scaleX(0);transform-origin:left center}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 section{padding-block:88px;scroll-margin-top:90px}
 .eyebrow{font-size:14px;font-weight:600;color:var(--accent)}
 .lead{font-size:20px;color:var(--muted);max-width:46ch;margin-top:20px}
@@ -89,7 +101,7 @@ section{padding-block:88px;scroll-margin-top:90px}
   background:color-mix(in srgb,var(--surface) 88%,transparent);
   border:1px solid var(--line);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 12px 30px -14px rgba(0,0,0,.35);
+  box-shadow:0 12px 30px -14px rgba(30,58,110,.35);
 }
 .tube a{
   position:relative;z-index:1;display:flex;align-items:center;gap:8px;
@@ -97,10 +109,12 @@ section{padding-block:88px;scroll-margin-top:90px}
   color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap;transition:color .25s;
 }
 .tube a:hover,.tube a.on{color:var(--ink)}
+.tube a.on{font-weight:800}
+.tube a:focus-visible{outline-offset:-2px}
 .tube svg{width:18px;height:18px;flex:none}
 .tube .label{display:none}
 .tube .lamp{
-  position:absolute;top:4px;bottom:4px;left:0;width:0;z-index:0;border-radius:999px;
+  position:absolute;top:4px;bottom:4px;left:4px;width:0;z-index:0;border-radius:999px;
   background:color-mix(in srgb,var(--accent) 14%,transparent);
   transition:transform .45s cubic-bezier(.2,.9,.25,1.15),width .45s cubic-bezier(.2,.9,.25,1.15);
 }
@@ -114,6 +128,16 @@ section{padding-block:88px;scroll-margin-top:90px}
 
 /* Hero */
 .hero{display:grid;gap:56px;align-items:center;padding-block:40px 96px}
+/* Banner Midnight Fusion */
+.hero{
+  background:linear-gradient(115deg,#1e3a6e 0%,#3065b0 48%,#4288c9 100%);
+  color:#FFFFFF;border-radius:1.5rem;padding-inline:clamp(20px,4vw,48px);
+  --ink:#FFFFFF;--muted:#d4dadb;--line:rgba(255,255,255,.2);--accent:#87a7f5;
+}
+.hero .btn.solid{background:#FFFFFF;border-color:#FFFFFF;color:#3065b0}
+.hero .btn.solid:hover{background:#dce3e9;color:#3065b0}
+.hero .ghost{border-color:rgba(255,255,255,.6);color:#FFFFFF}
+.hero .eyebrow{color:#87a7f5}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .proof{display:grid;gap:10px;margin-top:40px;font-size:16px;color:var(--muted)}
 .proof li{display:flex;align-items:center;gap:10px}
@@ -122,16 +146,17 @@ section{padding-block:88px;scroll-margin-top:90px}
 /* Tarjeta 3D */
 .stage{position:relative;display:grid;place-items:center;height:340px;perspective:1200px;touch-action:none;cursor:grab;user-select:none;outline-offset:6px}
 .stage.grabbing{cursor:grabbing}
+.stage:focus-visible{outline:3px solid var(--accent);outline-offset:8px;border-radius:18px}
 .card{position:relative;width:min(330px,80vw);aspect-ratio:85.5/54;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 60px -30px rgba(14,74,61,.55)}
-.front{background:#fff;color:#202124;border:1px solid #E3E6E4;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.front .brand-mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:36px;letter-spacing:-.03em;line-height:1;color:var(--card)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 60px -30px rgba(48,101,176,.55)}
+.front{background:#fff;color:#3065b0;border:1px solid #E3E6E4;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.front .brand-mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:36px;letter-spacing:-.03em;line-height:1;color:#3065b0}
 .front .brand-mark i{font-style:normal;color:var(--accent)}
 .front .ask{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;line-height:1.1}
 .front .table{font-size:13px;color:var(--muted)}
 .front .stars{color:var(--star);font-size:16px;letter-spacing:3px;line-height:1}
 .nfc-ico{width:26px;height:26px}
-.back{background:var(--card);color:#EAF4EF;transform:rotateY(180deg);padding:18px;display:flex;align-items:center;gap:16px}
+.back{background:#3065b0;color:#FFFFFF;transform:rotateY(180deg);padding:18px;display:flex;align-items:center;gap:16px}
 .qr{width:112px;height:112px;flex:none;border-radius:10px;background:#fff;padding:4px}
 .back p{font-size:15px;line-height:1.4}
 .back strong{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;display:block;margin-bottom:6px}
@@ -143,7 +168,7 @@ section{padding-block:88px;scroll-margin-top:90px}
 .demo{display:grid;gap:32px;margin-top:48px;align-items:start}
 .phone{
   background:var(--ink);border-radius:36px;padding:12px;max-width:360px;width:100%;margin-inline:auto;
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.45);
+  box-shadow:0 30px 60px -30px rgba(30,58,110,.45);
 }
 .screen{background:var(--paper);border-radius:26px;min-height:560px;padding:18px;display:flex;flex-direction:column;gap:14px;color:var(--ink)}
 .screen header{display:flex;justify-content:space-between;align-items:center}
@@ -159,7 +184,7 @@ section{padding-block:88px;scroll-margin-top:90px}
 .row .btn{padding:11px 12px;font-size:14px}
 .total{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
 .stars-pick{display:flex;gap:6px;justify-content:center}
-.stars-pick button{background:none;border:none;font-size:30px;color:#CFC8B8;cursor:pointer;line-height:1;padding:2px}
+.stars-pick button{background:none;border:none;font-size:30px;color:#d4dadb;cursor:pointer;line-height:1;padding:2px}
 .stars-pick button.on{color:var(--star)}
 .thanks{font-size:15px;color:var(--muted);text-align:center}
 .kitchen{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:560px}
@@ -181,12 +206,12 @@ section{padding-block:88px;scroll-margin-top:90px}
 /* Conócenos */
 .about{display:grid;gap:36px}
 .about-points{display:grid;gap:16px}
-.about-points li{padding:20px 22px;border-radius:1rem;background:var(--surface);font-size:17px;line-height:1.5}
+.about-points li{padding:20px 22px;border-radius:1rem;background:var(--card);font-size:17px;line-height:1.5}
 .about-points strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;margin-bottom:2px}
 
 /* Precios */
 .pricing{display:grid;gap:24px;margin-top:48px}
-.price-card{border:1px solid var(--line);border-radius:1.25rem;padding:32px;background:var(--surface);display:grid;gap:18px;align-content:start}
+.price-card{border:1px solid var(--line);border-radius:1.25rem;padding:32px;background:var(--card);display:grid;gap:18px;align-content:start}
 .price-card .price{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(36px,4.4vw,50px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .price-card .price small{font-family:"Instrument Sans",sans-serif;font-size:16px;color:var(--muted);letter-spacing:0;font-weight:600}
 .price-card ul{display:grid;gap:10px;font-size:16px}
@@ -203,27 +228,30 @@ section{padding-block:88px;scroll-margin-top:90px}
 .price-card.featured .shimmer{--btn-bg:var(--primary-fg)}
 .price-card.featured .shimmer:hover{color:var(--primary)}
 .price-card .btn{margin-top:auto}
+.price-card .btn.wide{height:52px;padding-top:0;padding-bottom:0;font-size:16px;line-height:1}
 .price-card:not(.featured) .shimmer{--btn-bg:var(--surface);color:var(--ink)}
 .price-card:not(.featured) .shimmer:hover{color:var(--ink)}
 /* Carrusel 360 de planes: anillo 3D que gira solo, con arrastre, flechas y puntos */
-.carousel{--cw:min(360px,calc(100vw - 150px));margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px}
-.ring>.price-card{padding:24px;gap:12px;border-radius:1rem}
-.ring>.price-card h3{font-size:24px}
-.ring>.price-card .price{font-size:34px}
-.ring>.price-card .plan-for{font-size:15px;margin-top:-4px}
-.ring>.price-card .monthly{font-size:15px}
-.ring>.price-card ul{gap:6px;font-size:15px}
-.ring>.price-card .note{font-size:14px}
-.stage3d{min-width:0;position:relative;perspective:2200px;overflow:hidden;touch-action:pan-y;cursor:grab;height:640px;outline-offset:6px}
-.stage3d.grabbing{cursor:grabbing}
-.ring{position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d;will-change:transform}
-.ring>.price-card{position:absolute;top:0;left:0;width:var(--cw);margin-left:calc(var(--cw) / -2);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .3s}
-.car-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.car-btn:hover{border-color:var(--accent);color:var(--accent)}
-.dots{display:flex;gap:8px;align-items:center;grid-column:1 / -1;justify-self:center;margin-top:20px}
-.dots button{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
-.dots button[aria-current="true"]{width:26px;background:var(--accent)}
-@media (prefers-reduced-motion:reduce){.ring{transition:none}}
+.plans{margin-top:32px;display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 0 14px;scrollbar-width:none;cursor:grab;border-radius:1rem}
+.plans::-webkit-scrollbar{display:none}
+.plans.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.plans{scroll-padding-inline:4px}
+.plans:focus-visible{outline-offset:6px}
+.plans:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.plans>.price-card{flex:0 0 min(320px,84%);scroll-snap-align:start;padding:24px;gap:12px;border-radius:1rem}
+.plans>.price-card h3{font-size:24px}
+.plans>.price-card .price{font-size:34px}
+.plans>.price-card .plan-for{font-size:15px;margin-top:-4px}
+.plans>.price-card .monthly{font-size:15px}
+.plans>.price-card ul{gap:6px;font-size:15px}
+.plans>.price-card .note{font-size:14px}
+.plans-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.plans-controls>button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:22px;line-height:1;cursor:pointer}
+.plans-controls>button:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 20px -10px rgba(48,101,176,.7)}
+.plans-controls>button:disabled{opacity:.35;cursor:not-allowed}
+.plan-dots{display:flex;align-items:center;justify-content:center;gap:9px}
+.plan-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#bdc8d4;cursor:pointer;transition:width .2s,background .2s}
+.plan-dot[aria-current="true"]{width:25px;background:var(--accent)}
 
 /* Botón con degradado animado (port del componente gradient-button a CSS puro) */
 @property --pos-x{syntax:'<percentage>';initial-value:11.14%;inherits:false}
@@ -236,8 +264,8 @@ section{padding-block:88px;scroll-margin-top:90px}
 @property --color-4{syntax:'<color>';initial-value:#70464e;inherits:false}
 @property --color-5{syntax:'<color>';initial-value:#88394c;inherits:false}
 @property --border-angle{syntax:'<angle>';initial-value:20deg;inherits:true}
-@property --border-color-1{syntax:'<color>';initial-value:hsla(340,75%,60%,0.2);inherits:true}
-@property --border-color-2{syntax:'<color>';initial-value:hsla(340,75%,40%,0.75);inherits:true}
+@property --border-color-1{syntax:'<color>';initial-value:hsla(260,75%,60%,0.2);inherits:true}
+@property --border-color-2{syntax:'<color>';initial-value:hsla(260,75%,40%,0.75);inherits:true}
 @property --stop-1{syntax:'<percentage>';initial-value:37.35%;inherits:false}
 @property --stop-2{syntax:'<percentage>';initial-value:61.36%;inherits:false}
 @property --stop-3{syntax:'<percentage>';initial-value:78.42%;inherits:false}
@@ -260,23 +288,37 @@ section{padding-block:88px;scroll-margin-top:90px}
 }
 .gbtn:hover{
   --pos-x:0%;--pos-y:91.51%;--spread-x:120.24%;--spread-y:103.18%;
-  --color-1:#c96287;--color-2:#c66c64;--color-3:#cc7d23;--color-4:#37140a;--color-5:#000;
-  --border-angle:190deg;--border-color-1:hsla(340,78%,90%,0.1);--border-color-2:hsla(340,75%,90%,0.6);
+  --color-1:#87a7f5;--color-2:#4288c9;--color-3:#3065b0;--color-4:#1e3a6e;--color-5:#1e3a6e;
+  --border-angle:190deg;--border-color-1:hsla(260,78%,90%,0.1);--border-color-2:hsla(260,75%,90%,0.6);
   --stop-1:0%;--stop-2:8.8%;--stop-3:21.44%;--stop-4:71.34%;--stop-5:85.76%;
   background:radial-gradient(var(--spread-x) var(--spread-y) at var(--pos-x) var(--pos-y),var(--color-1) var(--stop-1),var(--color-2) var(--stop-2),var(--color-3) var(--stop-3),var(--color-4) var(--stop-4),var(--color-5) var(--stop-5));
   color:#fff;
 }
 /* Variante clara para botones sobre fondo oscuro */
 .gbtn.light{
-  color:#1e1e1e;
-  --color-1:#ffffff;--color-2:#f4efe4;--color-3:#d8d2c4;--color-4:#9fd8c2;--color-5:#e6f4ee;
-  --border-color-1:hsla(0,0%,100%,0.6);--border-color-2:hsla(160,30%,40%,0.35);
+  color:#3065b0;
+  --color-1:#ffffff;--color-2:#dce3e9;--color-3:#d4dadb;--color-4:#87a7f5;--color-5:#dce3e9;
+  --border-color-1:hsla(0,0%,100%,0.6);--border-color-2:hsla(260,30%,40%,0.35);
 }
 .gbtn.light:hover{
-  color:#1e1e1e;
+  color:#3065b0;
   --pos-x:0%;--pos-y:91.51%;--spread-x:120.24%;--spread-y:103.18%;
-  --color-1:#e6f4ee;--color-2:#9fd8c2;--color-3:#3fa987;--color-4:#ffffff;--color-5:#f4efe4;
-  --border-angle:190deg;--border-color-1:hsla(0,0%,100%,0.8);--border-color-2:hsla(160,30%,40%,0.5);
+  --color-1:#dce3e9;--color-2:#87a7f5;--color-3:#4288c9;--color-4:#ffffff;--color-5:#dce3e9;
+  --border-angle:190deg;--border-color-1:hsla(0,0%,100%,0.8);--border-color-2:hsla(260,30%,40%,0.5);
+  --stop-1:0%;--stop-2:8.8%;--stop-3:21.44%;--stop-4:71.34%;--stop-5:85.76%;
+  background:radial-gradient(var(--spread-x) var(--spread-y) at var(--pos-x) var(--pos-y),var(--color-1) var(--stop-1),var(--color-2) var(--stop-2),var(--color-3) var(--stop-3),var(--color-4) var(--stop-4),var(--color-5) var(--stop-5));
+}
+/* Variante crema/durazno para los planes Reviews y Menu */
+.gbtn.tint{
+  color:#3065b0;
+  --color-1:#FFFFFF;--color-2:#dce3e9;--color-3:#87a7f5;--color-4:#dce3e9;--color-5:#f1f1f1;
+  --border-color-1:hsla(0,0%,100%,0.7);--border-color-2:hsla(260,40%,55%,0.35);
+}
+.gbtn.tint:hover{
+  color:#3065b0;
+  --pos-x:0%;--pos-y:91.51%;--spread-x:120.24%;--spread-y:103.18%;
+  --color-1:#ffffff;--color-2:#dce3e9;--color-3:#87a7f5;--color-4:#87a7f5;--color-5:#FFFFFF;
+  --border-angle:190deg;--border-color-1:hsla(0,0%,100%,0.9);--border-color-2:hsla(260,40%,55%,0.5);
   --stop-1:0%;--stop-2:8.8%;--stop-3:21.44%;--stop-4:71.34%;--stop-5:85.76%;
   background:radial-gradient(var(--spread-x) var(--spread-y) at var(--pos-x) var(--pos-y),var(--color-1) var(--stop-1),var(--color-2) var(--stop-2),var(--color-3) var(--stop-3),var(--color-4) var(--stop-4),var(--color-5) var(--stop-5));
 }
@@ -301,10 +343,13 @@ details p{margin-top:12px;color:var(--muted);max-width:62ch}
 /* Cierre */
 .closing{display:grid;gap:28px}
 .contact-data{font-size:16px;color:var(--muted);display:grid;gap:4px}
-.contact-data span{color:var(--ink);font-weight:600}
+.contact-data span,.contact-data a{color:var(--ink);font-weight:600}
+.contact-data a{text-decoration:none}
+.contact-data a:hover{color:var(--accent);text-decoration:underline}
 footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
 .social{display:flex;gap:10px}
-.social span{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.social a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none}
+.social a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .social svg{width:20px;height:20px}
 
 /* Botón flotante de WhatsApp */
@@ -313,7 +358,7 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
   bottom:calc(84px + env(safe-area-inset-bottom,0px));
   display:inline-flex;align-items:center;gap:8px;
   background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;
-  padding:13px 20px;border-radius:999px;box-shadow:0 14px 28px -14px rgba(14,124,95,.8);
+  padding:13px 20px;border-radius:999px;box-shadow:0 14px 28px -14px rgba(66,136,201,.8);
 }
 .fab:hover{background:var(--accent-dark)}
 .fab svg{width:18px;height:18px;flex:none}
@@ -340,20 +385,76 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
   .price-card,.calc{padding:24px}
   h2{font-size:34px}
 }
+
+/* Identidad Panther: negro pantera, azul royal y pastel */
+.hero{
+  border-radius:0;
+  background:
+    linear-gradient(180deg,rgba(241,241,241,0) 62%,#f1f1f1 100%),
+    linear-gradient(115deg,#3065b0 0%,#4288c9 50%,#87a7f5 100%);
+  padding-bottom:140px;
+}
+.hero .btn.solid{background:#FFFFFF;border-color:#FFFFFF;color:#000000}
+.btn.solid{background:linear-gradient(135deg,#4288c9,#87a7f5);border-color:transparent;color:#FFFFFF}
+.top{background:#1e3a6e;color:#FFFFFF;--ink:#FFFFFF;--muted:#c4ced8;--line:rgba(255,255,255,.15);border-radius:1.25rem;padding-inline:20px;margin-top:12px}
+.top .ghost{border-color:rgba(255,255,255,.5);color:#FFFFFF}
+footer{background:#1e3a6e;color:#c4ced8;--ink:#FFFFFF;--muted:#c4ced8;--line:rgba(255,255,255,.15);border-top:0;border-radius:1.5rem 1.5rem 0 0;padding-inline:24px}
+footer a{color:#000000}
+.price-card.featured{background:linear-gradient(115deg,#3065b0,#4288c9);border-color:transparent;color:#FFFFFF}
+#precios{background:linear-gradient(180deg,#dce3e9 0%,#f1f1f1 70%);border-radius:1.5rem;padding-inline:clamp(16px,3vw,32px)}
+/* Hero y encabezado a todo el ancho de la pantalla */
+.top{
+  margin-inline:calc(50% - 50vw);
+  padding-inline:max(20px,calc(50vw - 540px + 24px));
+  border-radius:0;margin-top:0;
+}
+.hero{
+  margin-inline:calc(50% - 50vw);
+  padding-inline:max(20px,calc(50vw - 540px + 24px));
+  border-radius:0;
+}
+/* Hero y encabezado en blanco pastel */
+.hero{
+  background:linear-gradient(180deg,#F6F5F2 0%,#FFFFFF 100%);
+  color:#000000;--ink:#000000;--muted:#000000;--line:#d4dadb;--accent:#3065b0;
+}
+.hero .btn.solid{background:linear-gradient(135deg,#3065b0,#4288c9);border-color:transparent;color:#FFFFFF}
+.hero .ghost{border-color:#3065b0;color:#000000}
+.hero .eyebrow{color:#3065b0}
+.top{background:#F6F5F2;color:#000000;--ink:#000000;--muted:#000000;--line:#d4dadb}
+.top .ghost{border-color:#d4dadb;color:#000000}
+/* Texto negro en toda la página; secciones de fondo pastel */
+body,.hero,.top,footer{--ink:#000000;--muted:#000000;color:#000000}
+.hero{color:#000000}
+.hero .eyebrow,.eyebrow{color:#000000}
+.hero .ghost,.top .ghost{color:#000000;border-color:#000000}
+footer{color:#000000}
+#demo,#como,#conocenos{background:#F6F5F2}
+
+/* Aparición progresiva discreta al entrar en pantalla */
+html.has-reveal [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1)}
+html.has-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.ghost,.fab,.tube a,.qty button,.plans-controls button{transition:none}
+  html.has-reveal [data-reveal]{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 <div class="wrap">
   <header class="top">
     <div class="mark">NF<i>Sim</i></div>
     <a class="btn small solid" href="demo.html" target="_blank" rel="noopener">Probar la demo</a>
   </header>
 
-  <section class="hero" aria-labelledby="hero-title" style="padding-top:24px">
+  <section class="hero" id="contenido" aria-labelledby="hero-title" style="padding-top:24px">
     <div>
       <p class="eyebrow">Menú digital por mesa, con suscripción mensual</p>
-      <h1 id="hero-title" style="margin-top:16px">Digitaliza tu restaurant a y para tiempo.</h1>
+      <h1 id="hero-title" style="margin-top:16px">Digitaliza tu restaurante y ahorra tiempo.</h1>
       <p class="lead">Tus clientes piden, llaman al mesero y pagan la cuenta desde la misma mesa. La cocina ve cada pedido por número de mesa.</p>
       <div class="actions">
         <a class="btn solid" href="demo.html" target="_blank" rel="noopener">Probar la demo</a>
@@ -367,13 +468,13 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
     </div>
 
     <div>
-      <div class="stage" id="stage" tabindex="0" role="img" aria-label="Tarjeta de mesa de ejemplo. Arrástrala en cualquier dirección o usa las flechas para girarla.">
+      <div class="stage" id="stage" tabindex="0" role="group" aria-label="Tarjeta de mesa interactiva" aria-describedby="card-hint">
         <div class="card" id="card">
           <div class="face front">
             <div class="brand-mark">NF<i>Sim</i></div>
             <div class="ask">Mesa 7: pide desde tu celular</div>
             <div class="table">Acerca tu celular o escanea el QR</div>
-            <svg class="nfc-ico" viewBox="0 0 44 44" fill="none" stroke="#202124" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <svg class="nfc-ico" viewBox="0 0 44 44" fill="none" stroke="#3065b0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
               <path d="M14 14a12 12 0 0 1 0 16"/><path d="M20 10a18 18 0 0 1 0 24"/><path d="M26 6a24 24 0 0 1 0 32"/>
             </svg>
           </div>
@@ -384,7 +485,7 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
         </div>
       </div>
       <div class="hint">
-        <span>Arrastra la tarjeta para girarla.</span>
+        <span id="card-hint">Arrastra la tarjeta para girarla o selecciónala y usa las flechas del teclado.</span>
         <button class="ghost" id="flip" type="button">Girar la tarjeta</button>
       </div>
     </div>
@@ -401,9 +502,9 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
     <p class="eyebrow">Cómo funciona</p>
     <h2 id="como-title" style="margin-top:12px">Tres pasos, desde la mesa.</h2>
     <div class="steps">
-      <div class="step"><b>01</b><p>El cliente toca la tarjeta de su mesa o escanea el QR.</p></div>
-      <div class="step"><b>02</b><p>Pide, llama al mesero o pide la cuenta desde el mismo menú.</p></div>
-      <div class="step"><b>03</b><p>La cocina recibe cada pedido por mesa. Al pagar, el cliente puede dejar su reseña en Google.</p></div>
+      <div class="step" data-reveal><b>01</b><p>El cliente toca la tarjeta de su mesa o escanea el QR.</p></div>
+      <div class="step" data-reveal><b>02</b><p>Pide, llama al mesero o pide la cuenta desde el mismo menú.</p></div>
+      <div class="step" data-reveal><b>03</b><p>La cocina recibe cada pedido por mesa. Al pagar, el cliente puede dejar su reseña en Google.</p></div>
     </div>
   </section>
 
@@ -415,9 +516,9 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
         <p class="lead">NFSim ayuda a los locales a atender cada mesa con orden, y a recibir reseñas de quienes ya quieren opinar.</p>
       </div>
       <ul class="about-points">
-        <li><strong>Qué hacemos</strong>Instalamos un menú digital en cada mesa, con su número, y una pantalla para la cocina.</li>
-        <li><strong>Cómo funciona</strong>El cliente pide, llama al mesero o pide la cuenta sin apps. Cada pedido llega con su mesa.</li>
-        <li><strong>Por qué importa</strong>Al pagar, el cliente puede dejar su reseña en Google, si quiere. Nunca la filtramos.</li>
+        <li data-reveal><strong>Qué hacemos</strong>Instalamos un menú digital en cada mesa, con su número, y una pantalla para la cocina.</li>
+        <li data-reveal><strong>Cómo funciona</strong>El cliente pide, llama al mesero o pide la cuenta sin apps. Cada pedido llega con su mesa.</li>
+        <li data-reveal><strong>Por qué importa</strong>Al pagar, el cliente puede dejar su reseña en Google, si quiere. Nunca la filtramos.</li>
       </ul>
     </div>
   </section>
@@ -425,16 +526,13 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
   <section id="precios" aria-labelledby="precios-title">
     <p class="eyebrow">Precios</p>
     <h2 id="precios-title" style="margin-top:12px">Desde las reseñas hasta el pedido en mesa.</h2>
-    <div class="carousel" id="plans">
-      <button class="car-btn" id="prevPlan" type="button" aria-label="Plan anterior">←</button>
-      <div class="stage3d" id="stage3d" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Planes NFSim. Arrastra, usa las flechas o los puntos para cambiar de plan.">
-        <div class="ring" id="ring">
-      <article class="price-card">
+    <div class="plans" id="plans" tabindex="0" aria-label="Planes NFSim. Desliza con el dedo o arrastra con el mouse para ver todos.">
+      <article class="price-card" data-reveal>
         <p class="plan-tag">Producto de entrada</p>
         <h3>NFSim Reviews</h3>
         <p class="plan-for">Para restaurantes que quieren mejorar la facilidad para recibir opiniones de sus clientes.</p>
-        <div class="price">$79.990 <small>instalación única</small></div>
-        <p class="monthly">Mensualidad: $0 si solo es un enlace estático y el cliente administra sus activos.</p>
+        <div class="price">$89.990 <small>instalación única</small></div>
+        <p class="monthly">Mensualidad: $0, para siempre.</p>
         <ul>
           <li>5 tarjetas NFC personalizadas</li>
           <li>1 placa o adhesivo QR para mostrador</li>
@@ -444,10 +542,9 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
           <li>Mini guía para el personal</li>
         </ul>
         <p class="note">Soporte o reposición, como servicio adicional.</p>
-        <a class="btn wide shimmer" data-msg="Hola, quiero el plan NFSim Reviews." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn wide gbtn tint" data-msg="Hola, quiero el plan NFSim Reviews." target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </article>
-
-      <article class="price-card">
+      <article class="price-card" data-reveal>
         <h3>NFSim Menu</h3>
         <p class="plan-for">Para restaurantes que quieren digitalizar su carta.</p>
         <div class="price">$179.990 <small>instalación</small></div>
@@ -460,10 +557,9 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
           <li>Botón de WhatsApp o contacto</li>
           <li>Capacitación básica para actualizar el menú</li>
         </ul>
-        <a class="btn wide shimmer" data-msg="Hola, quiero el plan NFSim Menu." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn wide gbtn tint" data-msg="Hola, quiero el plan NFSim Menu." target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </article>
-
-      <article class="price-card featured">
+      <article class="price-card featured" data-reveal>
         <p class="plan-tag">Paquete principal</p>
         <h3>NFSim Restaurant</h3>
         <p class="plan-for">Para restaurantes que quieren recibir pedidos digitalmente.</p>
@@ -480,8 +576,7 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
         </ul>
         <a class="btn wide gbtn light" data-msg="Hola, quiero el plan NFSim Restaurant." target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </article>
-
-      <article class="price-card">
+      <article class="price-card" data-reveal>
         <p class="plan-tag">Mayor valor</p>
         <h3>NFSim Pro</h3>
         <p class="plan-for">Para restaurantes que quieren digitalizar más procesos y fidelizar clientes.</p>
@@ -498,10 +593,17 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
         </ul>
         <a class="btn wide gbtn" data-msg="Hola, quiero el plan NFSim Pro." target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </article>
-        </div>
+    </div>
+    <div class="plans-controls" aria-label="Controles del carrusel de planes">
+      <button type="button" id="plansPrev" aria-label="Ver plan anterior" disabled>‹</button>
+      <div class="plan-dots" id="planDots" aria-label="Seleccionar un plan">
+        <button class="plan-dot" type="button" data-plan-index="0" aria-label="Ver plan NFSim Reviews" aria-current="true"></button>
+        <button class="plan-dot" type="button" data-plan-index="1" aria-label="Ver plan NFSim Menu"></button>
+        <button class="plan-dot" type="button" data-plan-index="2" aria-label="Ver plan NFSim Restaurant"></button>
+        <button class="plan-dot" type="button" data-plan-index="3" aria-label="Ver plan NFSim Pro"></button>
       </div>
-      <button class="car-btn" id="nextPlan" type="button" aria-label="Plan siguiente">→</button>
-      <div class="dots" id="dots"></div>
+      <button type="button" id="plansNext" aria-label="Ver plan siguiente">›</button>
+      <span class="sr-only" id="plansStatus" aria-live="polite">Plan 1 de 4: NFSim Reviews</span>
     </div>
     <p class="note">Precios en pesos chilenos (CLP), más IVA si corresponde.</p>
   </section>
@@ -510,19 +612,19 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
     <p class="eyebrow">Preguntas frecuentes</p>
     <h2 id="faq-title" style="margin-top:12px">Lo que más nos preguntan.</h2>
     <div class="faq">
-      <details open>
+      <details open data-reveal>
         <summary>¿Funciona con iPhone y Android?</summary>
         <p>Sí. El cliente usa su navegador. Con NFC lo abre al acercar el celular; si no tiene NFC, escanea el QR de la mesa.</p>
       </details>
-      <details>
+      <details data-reveal>
         <summary>¿Necesita internet el local?</summary>
         <p>Sí, la red WiFi del local tiene que funcionar para que los pedidos lleguen a la cocina.</p>
       </details>
-      <details>
+      <details data-reveal>
         <summary>¿La reseña en Google es obligatoria?</summary>
         <p>No. Al pedir la cuenta, el cliente puede dejar su reseña en Google o no hacerlo. No filtramos las calificaciones.</p>
       </details>
-      <details>
+      <details data-reveal>
         <summary>¿Qué datos necesitan de mi local?</summary>
         <p>Tu carta con precios, el número de mesas, el nombre del local y el enlace a su ficha de Google Maps. Nos los envías por WhatsApp y preparamos todo.</p>
       </details>
@@ -538,8 +640,8 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
       <div style="display:grid;gap:18px;justify-items:start">
         <a class="btn solid shimmer" data-msg="Hola, quiero instalar NFSim en mi local." target="_blank" rel="noopener">Escribir por WhatsApp</a>
         <div class="contact-data">
-          <span>WhatsApp: +56 9 4942 3151</span>
-          <span>contacto@nfsim.cl</span>
+          <a href="tel:+56949423151">WhatsApp: +56 9 4942 3151</a>
+          <a href="mailto:contacto@nfsim.cl">contacto@nfsim.cl</a>
           <p>Atendemos todo Chile.</p>
         </div>
       </div>
@@ -548,10 +650,8 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
 
   <footer>
     <span>© NFSim · Chile</span>
-    <div class="social" aria-label="Redes sociales y correo">
-      <span title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-      <span title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V11H7v4h3v7h4v-7h3l.5-4H14V9c0-.6.4-1 1-1z"/></svg></span>
-      <span title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+    <div class="social" aria-label="Contacto por correo">
+      <a href="mailto:contacto@nfsim.cl" title="Enviar correo" aria-label="Enviar correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
     </div>
   </footer>
 </div>
@@ -597,7 +697,7 @@ const fmt = n => "$" + n.toLocaleString("es-CL");
   const Q = 2, N = M.length + Q * 2;
   let out = `<rect width="${N}" height="${N}" fill="#fff"/>`;
   M.forEach((row, y) => [...row].forEach((c, x) => {
-    if (c === "1") out += `<rect x="${x + Q}" y="${y + Q}" width="1" height="1" fill="#0E4A3D"/>`;
+    if (c === "1") out += `<rect x="${x + Q}" y="${y + Q}" width="1" height="1" fill="#3065b0"/>`;
   }));
   const svg = document.getElementById("qr");
   svg.setAttribute("viewBox", `0 0 ${N} ${N}`);
@@ -620,7 +720,7 @@ const fmt = n => "$" + n.toLocaleString("es-CL");
       else if (autoSpin) { ry += 0.18; }
     }
     paint();
-    requestAnimationFrame(tick);
+    if (!reduce) requestAnimationFrame(tick);
   };
   const pause = () => { autoSpin = false; clearTimeout(idleTimer); };
   const resumeLater = () => {
@@ -640,6 +740,7 @@ const fmt = n => "$" + n.toLocaleString("es-CL");
     drag = { x: e.clientX, y: e.clientY };
     ry += dx * 0.4; rx -= dy * 0.4;
     vx = dx * 0.4; vy = -dy * 0.4;
+    if (reduce) paint();
   });
   const end = () => {
     if (!drag) return;
@@ -649,137 +750,207 @@ const fmt = n => "$" + n.toLocaleString("es-CL");
   };
   stage.addEventListener("pointerup", end);
   stage.addEventListener("pointercancel", end);
-  stage.addEventListener("dblclick", () => { rx = START.rx; ry = START.ry; vx = vy = 0; });
-  document.getElementById("flip").addEventListener("click", () => { pause(); vx = 10.8; vy = 0; resumeLater(); });
+  stage.addEventListener("dblclick", () => { rx = START.rx; ry = START.ry; vx = vy = 0; paint(); });
+  document.getElementById("flip").addEventListener("click", () => {
+    pause();
+    if (reduce) { ry += 180; paint(); }
+    else { vx = 10.8; vy = 0; resumeLater(); }
+  });
   const keys = { ArrowUp: [8, 0], ArrowDown: [-8, 0], ArrowLeft: [0, -8], ArrowRight: [0, 8] };
   stage.addEventListener("keydown", e => {
     if (!keys[e.key]) return;
     e.preventDefault();
     pause();
     rx += keys[e.key][0]; ry += keys[e.key][1];
+    if (reduce) paint();
     resumeLater();
   });
   paint();
-  requestAnimationFrame(tick);
+  if (!reduce) requestAnimationFrame(tick);
 })();
 
-// Carrusel 360 de planes.
-(function plansCarousel() {
-  const stage = document.getElementById("stage3d");
-  const ring = document.getElementById("ring");
-  const cards = [...ring.querySelectorAll(".price-card")];
-  const dotsBox = document.getElementById("dots");
-  const N = cards.length;
-  const STEP = 360 / N;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SPIN = reduce ? 0 : 0.12; // grados por frame, giro lento
-  let angle = 0, target = null, drag = null, hovered = false, pauseUntil = 0, moved = 0;
-
-  cards.forEach((c, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", "Ver " + c.querySelector("h3").textContent);
-    b.addEventListener("click", () => goToIndex(i));
-    dotsBox.appendChild(b);
-  });
-  const dots = [...dotsBox.children];
-
-  const norm180 = a => ((a + 180) % 360 + 360) % 360 - 180;
-  const frontIndex = () => ((Math.round(angle / STEP) % N) + N) % N;
-  const pause = (ms = 4000) => { pauseUntil = performance.now() + ms; };
-
-  function goToIndex(i) {
-    const d = norm180(i * STEP - angle);
-    target = angle + d;
-    pause();
-  }
-
-  function layout() {
-    const R = Math.round(cards[0].offsetWidth * 0.75);
-    cards.forEach((c, i) => {
-      c.style.height = "auto";
-      c.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`;
-    });
-    const H = Math.max(...cards.map(c => c.offsetHeight));
-    cards.forEach(c => { c.style.height = H + "px"; });
-    // La tarjeta de adelante se ve más grande por la perspectiva: reservamos ese alto.
-    const P = parseFloat(getComputedStyle(stage).perspective) || 2200;
-    const SH = Math.ceil(H * P / (P - R) + 32);
-    stage.style.height = SH + "px";
-    // Centra cada tarjeta verticalmente: la perspectiva escala desde el centro del escenario.
-    cards.forEach(c => { c.style.top = Math.round((SH - H) / 2) + "px"; });
-  }
-
-  function paint() {
-    ring.style.transform = `rotateY(${-angle}deg)`;
-    cards.forEach((c, i) => {
-      const w = norm180(i * STEP - angle) * Math.PI / 180;
-      c.style.opacity = (0.3 + 0.7 * (Math.cos(w) + 1) / 2).toFixed(3);
-    });
-    const f = frontIndex();
-    dots.forEach((d, i) => d.setAttribute("aria-current", i === f ? "true" : "false"));
-  }
-
-  function frame(now) {
-    if (drag) { /* el arrastre mueve el ángulo en pointermove */ }
-    else if (target !== null) {
-      const d = target - angle;
-      angle += d * 0.12;
-      if (Math.abs(d) < 0.15) { angle = target; target = null; }
-    } else if (!hovered && now > pauseUntil) {
-      angle += SPIN;
-    }
-    paint();
-    requestAnimationFrame(frame);
-  }
-
-  stage.addEventListener("pointerdown", e => {
-    drag = { x: e.clientX, startX: e.clientX };
+// Planes: deslizar con el dedo (nativo) y arrastrar con el mouse.
+(function plansSwipe() {
+  const box = document.getElementById("plans");
+  let drag = null, moved = 0, suppress = false;
+  box.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: box.scrollLeft, active: false };
     moved = 0;
-    target = null;
-    stage.setPointerCapture(e.pointerId);
-    stage.classList.add("grabbing");
-    pause(1e9);
+    suppress = false;
   });
-  stage.addEventListener("pointermove", e => {
+  box.addEventListener("pointermove", e => {
     if (!drag) return;
     const dx = e.clientX - drag.x;
-    drag.x = e.clientX;
-    moved += Math.abs(dx);
-    angle -= dx * 0.3;
-  });
-  const endDrag = e => {
-    if (!drag) return;
-    const wasTap = moved < 6;
-    const card = e.target.closest && e.target.closest(".price-card");
-    drag = null;
-    stage.classList.remove("grabbing");
-    if (wasTap && card && !e.target.closest("a")) {
-      goToIndex(cards.indexOf(card));
-    } else {
-      target = Math.round(angle / STEP) * STEP;
+    if (!drag.active && Math.abs(dx) > 4) {
+      drag.active = true;
+      box.classList.add("dragging");
     }
-    pause();
-  };
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", endDrag);
-  stage.addEventListener("pointerenter", () => { hovered = true; });
-  stage.addEventListener("pointerleave", () => { hovered = false; pause(2000); });
-  stage.addEventListener("focusin", () => { hovered = true; });
-  stage.addEventListener("focusout", () => { hovered = false; pause(2000); });
-
-  stage.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") { e.preventDefault(); goToIndex(frontIndex() + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); goToIndex(frontIndex() - 1); }
+    if (drag.active) {
+      moved = Math.max(moved, Math.abs(dx));
+      box.scrollLeft = drag.left - dx;
+    }
   });
-  document.getElementById("prevPlan").addEventListener("click", () => goToIndex(frontIndex() - 1));
-  document.getElementById("nextPlan").addEventListener("click", () => goToIndex(frontIndex() + 1));
+  const end = () => {
+    if (!drag) return;
+    const wasActive = drag.active;
+    drag = null;
+    if (!wasActive) return;
+    suppress = moved > 6;
+    box.classList.remove("dragging");
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  box.addEventListener("pointerleave", end);
+  // Un arrastre no debe abrir enlaces ni botones de WhatsApp.
+  box.addEventListener("click", e => {
+    if (suppress) { e.preventDefault(); e.stopPropagation(); suppress = false; }
+  }, true);
+})();
 
-  let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  layout();
-  paint();
-  requestAnimationFrame(frame);
+
+// Navegación: resalta la sección visible y mueve la luz de la barra.
+(function smartNavigation() {
+  const nav = document.querySelector(".tube");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const lamp = nav.querySelector(".lamp");
+  const targets = links.map(link => ({ link, section: document.querySelector(link.getAttribute("href")) })).filter(item => item.section);
+  let current = null;
+  const setActive = link => {
+    if (!link || current === link) return;
+    current = link;
+    links.forEach(item => {
+      const active = item === link;
+      item.classList.toggle("on", active);
+      if (active) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+    if (lamp) {
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      lamp.style.width = `${linkRect.width}px`;
+      lamp.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+    }
+  };
+  const update = () => {
+    let active = targets[0];
+    for (const item of targets) {
+      if (item.section.getBoundingClientRect().top <= 150) active = item;
+    }
+    if (active) setActive(active.link);
+  };
+  let scheduled = false;
+  window.addEventListener("scroll", () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { update(); scheduled = false; });
+  }, { passive: true });
+  window.addEventListener("resize", () => { current = null; update(); });
+  links.forEach(link => link.addEventListener("click", () => setActive(link)));
+  update();
+})();
+
+// Progreso de lectura en la parte superior.
+(function readingProgress() {
+  const bar = document.getElementById("scrollProgressBar");
+  if (!bar) return;
+  let scheduled = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? window.scrollY / max : 0;
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+    scheduled = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+// Controles accesibles del carrusel: flechas, puntos y estado anunciado.
+(function plansControls() {
+  const box = document.getElementById("plans");
+  const prev = document.getElementById("plansPrev");
+  const next = document.getElementById("plansNext");
+  const dotsWrap = document.getElementById("planDots");
+  const status = document.getElementById("plansStatus");
+  if (!box || !prev || !next || !dotsWrap) return;
+  const cards = [...box.querySelectorAll(":scope > .price-card")];
+  const dots = [...dotsWrap.querySelectorAll("[data-plan-index]")];
+  const names = cards.map(card => card.querySelector("h3")?.textContent.trim() || "Plan");
+  let active = 0;
+  let raf = 0;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setActive = index => {
+    active = Math.max(0, Math.min(cards.length - 1, index));
+    dots.forEach((dot, i) => {
+      if (i === active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    prev.disabled = active === 0;
+    next.disabled = active === cards.length - 1;
+    if (status) status.textContent = `Plan ${active + 1} de ${cards.length}: ${names[active]}`;
+  };
+  const nearestIndex = () => {
+    const maxScroll = box.scrollWidth - box.clientWidth;
+    if (maxScroll > 0 && box.scrollLeft >= maxScroll - 3) return cards.length - 1;
+    const center = box.scrollLeft + box.clientWidth / 2;
+    let nearest = 0, distance = Infinity;
+    cards.forEach((card, i) => {
+      const cardCenter = card.offsetLeft - box.offsetLeft + card.offsetWidth / 2;
+      const d = Math.abs(cardCenter - center);
+      if (d < distance) { distance = d; nearest = i; }
+    });
+    return nearest;
+  };
+  const goTo = index => {
+    const target = cards[Math.max(0, Math.min(cards.length - 1, index))];
+    if (!target) return;
+    const centeredLeft = target.offsetLeft - box.offsetLeft - (box.clientWidth - target.offsetWidth) / 2;
+    const maxScroll = Math.max(0, box.scrollWidth - box.clientWidth);
+    box.scrollTo({ left: Math.max(0, Math.min(maxScroll, centeredLeft)), behavior: reduced ? "auto" : "smooth" });
+    setActive(index);
+  };
+  prev.addEventListener("click", () => goTo(active - 1));
+  next.addEventListener("click", () => goTo(active + 1));
+  dots.forEach(dot => dot.addEventListener("click", () => goTo(Number(dot.dataset.planIndex))));
+  box.addEventListener("scroll", () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { setActive(nearestIndex()); raf = 0; });
+  }, { passive: true });
+  box.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") { event.preventDefault(); goTo(active + 1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); goTo(active - 1); }
+  });
+  window.addEventListener("resize", () => setActive(nearestIndex()));
+  setActive(nearestIndex());
+})();
+
+// Aparición progresiva sin ocultar contenido si el navegador no soporta IntersectionObserver.
+(function revealOnScroll() {
+  const items = document.querySelectorAll("[data-reveal]");
+  if (!items.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("has-reveal");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+  items.forEach(item => observer.observe(item));
+})();
+
+// FAQ tipo acordeón: mantiene una sola respuesta abierta para reducir ruido visual.
+(function faqAccordion() {
+  const items = [...document.querySelectorAll(".faq details")];
+  items.forEach(item => item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    items.forEach(other => { if (other !== item) other.open = false; });
+  }));
 })();
 
 </script>
