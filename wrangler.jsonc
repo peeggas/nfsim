@@ -1,7 +1,21 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nfsim",
+  "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
-    "directory": "./"
-  }
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none"
+  },
+  // Cloudflare compila la app antes de cada deploy
+  "build": {
+    "command": "npx opennextjs-cloudflare build"
+  },
+  // Variables públicas. Las claves (SUPABASE_SECRET_KEY, CAFE_STAFF_KEY) van como secretos en Cloudflare.
+  "vars": {
+    "SUPABASE_URL": "https://fknozqmypdocdlytywkw.supabase.co"
+  },
+  "observability": { "enabled": true }
 }
