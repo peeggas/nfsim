@@ -1,0 +1,38 @@
+Desayunos y brunch|Breakfast & brunch|Café da manhã e brunch
+Huevo a la mantequilla|Butter-fried egg|Ovo na manteiga|3200
+Tostadas con palta y limón|Avocado and lime toast|Torradas com abacate e limão|5200
+Yogur con granola y frutos rojos|Yogurt with granola and berries|Iogurte com granola e frutas vermelhas|4500
+Pancakes con miel y plátano|Banana pancakes with honey|Panquecas com banana e mel|5600
+Desayuno continental con café y jugo|Continental breakfast with coffee and juice|Café continental com café e suco|8200
+Omelette de champiñones|Mushroom omelette|Omelete de cogumelos|4900
+Café de especialidad|Specialty coffee|Cafés especiais
+Espresso doble|Double espresso|Espresso duplo|2200
+Americano|Americano|Americano|2400
+Cappuccino|Cappuccino|Cappuccino|3100
+Latte de vainilla|Vanilla latte|Latte de baunilha|3500
+Flat white|Flat white|Flat white|3100
+Café filtrado V60|V60 pour-over|Café coado V60|3600
+Tés y bebidas calientes|Tea & hot drinks|Chás e bebidas quentes
+Té negro Earl Grey|Earl Grey black tea|Chá preto Earl Grey|2400
+Infusión de menta|Peppermint infusion|Infusão de hortelã|2200
+Matcha latte|Matcha latte|Matcha latte|3600
+Chocolate caliente|Hot chocolate|Chocolate quente|3400
+Bebidas frías|Cold drinks|Bebidas geladas
+Jugo de naranja recién exprimido|Freshly squeezed orange juice|Suco de laranja natural|3200
+Limonada de menta y jengibre|Mint and ginger lemonade|Limonada com hortelã e gengibre|3200
+Cold brew|Cold brew|Cold brew|3400
+Latte helado de avena|Iced oat latte|Latte gelado de aveia|3700
+Batido de frutos rojos|Berry smoothie|Vitamina de frutas vermelhas|3900
+Agua mineral con o sin gas|Still or sparkling mineral water|Água mineral com ou sem gás|1800
+Sándwiches y ensaladas|Sandwiches & salads|Sanduíches e saladas
+Ensalada de salmón y palta|Salmon and avocado salad|Salada de salmão e abacate|7900
+Melón con jamón curado|Melon and cured ham|Melão com presunto cru|6800
+Ciabatta de pollo al pesto|Chicken pesto ciabatta|Ciabatta de frango com pesto|6500
+Focaccia de tomate y mozzarella|Tomato and mozzarella focaccia|Focaccia de tomate e muçarela|5900
+Bagel de hummus y verduras|Hummus and vegetable bagel|Bagel de homus e legumes|5400
+Panadería y dulces|Bakery & sweets|Padaria e doces
+Croissant de mantequilla|Butter croissant|Croissant de manteiga|2500
+Roll de canela|Cinnamon roll|Rolinho de canela|2900
+Torta de chocolate amargo|Dark chocolate cake|Bolo de chocolate amargo|4200
+Tarta de limón|Lemon tart|Torta de limão|3900
+Galleta de avena y pasas|Oatmeal raisin cookie|Biscoito de aveia e passas|1800

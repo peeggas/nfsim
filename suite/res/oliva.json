@@ -1,0 +1,262 @@
+{
+ "demoService": {
+  "name": "Casa Oliva",
+  "user": "Martín Silva",
+  "zone": "America/Santiago",
+  "now": 1797785886980,
+  "visits": [
+   {
+    "mesa": "12",
+    "comensales": 3,
+    "abierta": 1797782046980,
+    "bill": {
+     "partes": 3,
+     "creado": 1797785406980,
+     "metodo": "debito"
+    },
+    "pedidos": [
+     {
+      "id": "1048",
+      "estado": "entregado",
+      "creado": 1797782586980,
+      "items": [
+       {
+        "nombre": "Lomo saltado",
+        "precio": 12900,
+        "cantidad": 2
+       },
+       {
+        "nombre": "Hamburguesa clásica",
+        "precio": 8400,
+        "cantidad": 1
+       },
+       {
+        "nombre": "Michelada clásica",
+        "precio": 4500,
+        "cantidad": 2
+       }
+      ]
+     },
+     {
+      "id": "1053",
+      "estado": "entregado",
+      "creado": 1797784086980,
+      "items": [
+       {
+        "nombre": "Papas de la casa",
+        "precio": 5900,
+        "cantidad": 1
+       },
+       {
+        "nombre": "Michelada clásica",
+        "precio": 4500,
+        "cantidad": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mesa": "07",
+    "comensales": 2,
+    "abierta": 1797783366980,
+    "call": {
+     "creado": 1797785526980
+    },
+    "pedidos": [
+     {
+      "id": "1051",
+      "estado": "entregado",
+      "creado": 1797783846980,
+      "items": [
+       {
+        "nombre": "Ceviche de la casa",
+        "precio": 10900,
+        "cantidad": 1
+       },
+       {
+        "nombre": "Lomo saltado",
+        "precio": 12900,
+        "cantidad": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mesa": "04",
+    "comensales": 4,
+    "abierta": 1797782706980,
+    "bill": {
+     "partes": 1,
+     "creado": 1797785646980,
+     "metodo": "credito"
+    },
+    "pedidos": [
+     {
+      "id": "1049",
+      "estado": "entregado",
+      "creado": 1797783426980,
+      "items": [
+       {
+        "nombre": "Pizza margarita",
+        "precio": 9900,
+        "cantidad": 2
+       },
+       {
+        "nombre": "Ensalada César",
+        "precio": 7600,
+        "cantidad": 1
+       },
+       {
+        "nombre": "Hamburguesa clásica",
+        "precio": 8400,
+        "cantidad": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mesa": "09",
+    "comensales": 2,
+    "abierta": 1797784626980,
+    "pedidos": [
+     {
+      "id": "1056",
+      "estado": "listo",
+      "creado": 1797784806980,
+      "items": [
+       {
+        "nombre": "Hamburguesa clásica",
+        "precio": 8400,
+        "cantidad": 2
+       },
+       {
+        "nombre": "Papas de la casa",
+        "precio": 5900,
+        "cantidad": 1
+       }
+      ],
+      "listo": 1797785766980
+     }
+    ]
+   },
+   {
+    "mesa": "03",
+    "comensales": 3,
+    "abierta": 1797784746980,
+    "pedidos": [
+     {
+      "id": "1057",
+      "estado": "preparando",
+      "creado": 1797785106980,
+      "items": [
+       {
+        "nombre": "Lomo saltado",
+        "precio": 12900,
+        "cantidad": 2
+       },
+       {
+        "nombre": "Ceviche de la casa",
+        "precio": 10900,
+        "cantidad": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mesa": "05",
+    "comensales": 2,
+    "abierta": 1797783906980,
+    "pedidos": [
+     {
+      "id": "1052",
+      "estado": "entregado",
+      "creado": 1797784026980,
+      "items": [
+       {
+        "nombre": "Pizza margarita",
+        "precio": 9900,
+        "cantidad": 1
+       },
+       {
+        "nombre": "Papas de la casa",
+        "precio": 5900,
+        "cantidad": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mesa": "08",
+    "comensales": 2,
+    "abierta": 1797785286980,
+    "pedidos": [
+     {
+      "id": "1058",
+      "estado": "en_cocina",
+      "creado": 1797785406980,
+      "items": [
+       {
+        "nombre": "Ceviche de la casa",
+        "precio": 10900,
+        "cantidad": 2
+       },
+       {
+        "nombre": "Michelada clásica",
+        "precio": 4500,
+        "cantidad": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "mesa": "11",
+    "comensales": 4,
+    "abierta": 1797785646980,
+    "pedidos": []
+   }
+  ]
+ },
+ "menu": [
+  [
+   "burger",
+   "Hamburguesa clásica",
+   8400
+  ],
+  [
+   "lomo",
+   "Lomo saltado",
+   12900
+  ],
+  [
+   "pizza",
+   "Pizza margarita",
+   9900
+  ],
+  [
+   "ceviche",
+   "Ceviche de la casa",
+   10900
+  ],
+  [
+   "papas",
+   "Papas de la casa",
+   5900
+  ],
+  [
+   "cesar",
+   "Ensalada César",
+   7600
+  ],
+  [
+   "michelada",
+   "Michelada clásica",
+   4500
+  ]
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "groups": [
+  [
+   "Desayunos y brunch",
+   "Breakfast & brunch",
+   "Café da manhã e brunch"
+  ],
+  [
+   "Café de especialidad",
+   "Specialty coffee",
+   "Cafés especiais"
+  ],
+  [
+   "Tés y bebidas calientes",
+   "Tea & hot drinks",
+   "Chás e bebidas quentes"
+  ],
+  [
+   "Bebidas frías",
+   "Cold drinks",
+   "Bebidas geladas"
+  ],
+  [
+   "Sándwiches y ensaladas",
+   "Sandwiches & salads",
+   "Sanduíches e saladas"
+  ],
+  [
+   "Panadería y dulces",
+   "Bakery & sweets",
+   "Padaria e doces"
+  ]
+ ],
+ "menu": [
+  {
+   "id": 0,
+   "n": [
+    "Huevo a la mantequilla",
+    "Butter-fried egg",
+    "Ovo na manteiga"
+   ],
+   "p": 3200,
+   "g": 0,
+   "on": true
+  },
+  {
+   "id": 1,
+   "n": [
+    "Tostadas con palta y limón",
+    "Avocado and lime toast",
+    "Torradas com abacate e limão"
+   ],
+   "p": 5200,
+   "g": 0,
+   "on": true
+  },
+  {
+   "id": 2,
+   "n": [
+    "Yogur con granola y frutos rojos",
+    "Yogurt with granola and berries",
+    "Iogurte com granola e frutas vermelhas"
+   ],
+   "p": 4500,
+   "g": 0,
+   "on": true
+  },
+  {
+   "id": 3,
+   "n": [
+    "Pancakes con miel y plátano",
+    "Banana pancakes with honey",
+    "Panquecas com banana e mel"
+   ],
+   "p": 5600,
+   "g": 0,
+   "on": true
+  },
+  {
+   "id": 4,
+   "n": [
+    "Desayuno continental con café y jugo",
+    "Continental breakfast with coffee and juice",
+    "Café continental com café e suco"
+   ],
+   "p": 8200,
+   "g": 0,
+   "on": true
+  },
+  {
+   "id": 5,
+   "n": [
+    "Omelette de champiñones",
+    "Mushroom omelette",
+    "Omelete de cogumelos"
+   ],
+   "p": 4900,
+   "g": 0,
+   "on": true
+  },
+  {
+   "id": 6,
+   "n": [
+    "Espresso doble",
+    "Double espresso",
+    "Espresso duplo"
+   ],
+   "p": 2200,
+   "g": 1,
+   "on": true
+  },
+  {
+   "id": 7,
+   "n": [
+    "Americano",
+    "Americano",
+    "Americano"
+   ],
+   "p": 2400,
+   "g": 1,
+   "on": true
+  },
+  {
+   "id": 8,
+   "n": [
+    "Cappuccino",
+    "Cappuccino",
+    "Cappuccino"
+   ],
+   "p": 3100,
+   "g": 1,
+   "on": true
+  },
+  {
+   "id": 9,
+   "n": [
+    "Latte de vainilla",
+    "Vanilla latte",
+    "Latte de baunilha"
+   ],
+   "p": 3500,
+   "g": 1,
+   "on": true
+  },
+  {
+   "id": 10,
+   "n": [
+    "Flat white",
+    "Flat white",
+    "Flat white"
+   ],
+   "p": 3100,
+   "g": 1,
+   "on": true
+  },
+  {
+   "id": 11,
+   "n": [
+    "Café filtrado V60",
+    "V60 pour-over",
+    "Café coado V60"
+   ],
+   "p": 3600,
+   "g": 1,
+   "on": true
+  },
+  {
+   "id": 12,
+   "n": [
+    "Té negro Earl Grey",
+    "Earl Grey black tea",
+    "Chá preto Earl Grey"
+   ],
+   "p": 2400,
+   "g": 2,
+   "on": true
+  },
+  {
+   "id": 13,
+   "n": [
+    "Infusión de menta",
+    "Peppermint infusion",
+    "Infusão de hortelã"
+   ],
+   "p": 2200,
+   "g": 2,
+   "on": true
+  },
+  {
+   "id": 14,
+   "n": [
+    "Matcha latte",
+    "Matcha latte",
+    "Matcha latte"
+   ],
+   "p": 3600,
+   "g": 2,
+   "on": true
+  },
+  {
+   "id": 15,
+   "n": [
+    "Chocolate caliente",
+    "Hot chocolate",
+    "Chocolate quente"
+   ],
+   "p": 3400,
+   "g": 2,
+   "on": true
+  },
+  {
+   "id": 16,
+   "n": [
+    "Jugo de naranja recién exprimido",
+    "Freshly squeezed orange juice",
+    "Suco de laranja natural"
+   ],
+   "p": 3200,
+   "g": 3,
+   "on": true
+  },
+  {
+   "id": 17,
+   "n": [
+    "Limonada de menta y jengibre",
+    "Mint and ginger lemonade",
+    "Limonada com hortelã e gengibre"
+   ],
+   "p": 3200,
+   "g": 3,
+   "on": true
+  },
+  {
+   "id": 18,
+   "n": [
+    "Cold brew",
+    "Cold brew",
+    "Cold brew"
+   ],
+   "p": 3400,
+   "g": 3,
+   "on": true
+  },
+  {
+   "id": 19,
+   "n": [
+    "Latte helado de avena",
+    "Iced oat latte",
+    "Latte gelado de aveia"
+   ],
+   "p": 3700,
+   "g": 3,
+   "on": true
+  },
+  {
+   "id": 20,
+   "n": [
+    "Batido de frutos rojos",
+    "Berry smoothie",
+    "Vitamina de frutas vermelhas"
+   ],
+   "p": 3900,
+   "g": 3,
+   "on": true
+  },
+  {
+   "id": 21,
+   "n": [
+    "Agua mineral con o sin gas",
+    "Still or sparkling mineral water",
+    "Água mineral com ou sem gás"
+   ],
+   "p": 1800,
+   "g": 3,
+   "on": true
+  },
+  {
+   "id": 22,
+   "n": [
+    "Ensalada de salmón y palta",
+    "Salmon and avocado salad",
+    "Salada de salmão e abacate"
+   ],
+   "p": 7900,
+   "g": 4,
+   "on": true
+  },
+  {
+   "id": 23,
+   "n": [
+    "Melón con jamón curado",
+    "Melon and cured ham",
+    "Melão com presunto cru"
+   ],
+   "p": 6800,
+   "g": 4,
+   "on": true
+  },
+  {
+   "id": 24,
+   "n": [
+    "Ciabatta de pollo al pesto",
+    "Chicken pesto ciabatta",
+    "Ciabatta de frango com pesto"
+   ],
+   "p": 6500,
+   "g": 4,
+   "on": true
+  },
+  {
+   "id": 25,
+   "n": [
+    "Focaccia de tomate y mozzarella",
+    "Tomato and mozzarella focaccia",
+    "Focaccia de tomate e muçarela"
+   ],
+   "p": 5900,
+   "g": 4,
+   "on": true
+  },
+  {
+   "id": 26,
+   "n": [
+    "Bagel de hummus y verduras",
+    "Hummus and vegetable bagel",
+    "Bagel de homus e legumes"
+   ],
+   "p": 5400,
+   "g": 4,
+   "on": true
+  },
+  {
+   "id": 27,
+   "n": [
+    "Croissant de mantequilla",
+    "Butter croissant",
+    "Croissant de manteiga"
+   ],
+   "p": 2500,
+   "g": 5,
+   "on": true
+  },
+  {
+   "id": 28,
+   "n": [
+    "Roll de canela",
+    "Cinnamon roll",
+    "Rolinho de canela"
+   ],
+   "p": 2900,
+   "g": 5,
+   "on": true
+  },
+  {
+   "id": 29,
+   "n": [
+    "Torta de chocolate amargo",
+    "Dark chocolate cake",
+    "Bolo de chocolate amargo"
+   ],
+   "p": 4200,
+   "g": 5,
+   "on": true
+  },
+  {
+   "id": 30,
+   "n": [
+    "Tarta de limón",
+    "Lemon tart",
+    "Torta de limão"
+   ],
+   "p": 3900,
+   "g": 5,
+   "on": true
+  },
+  {
+   "id": 31,
+   "n": [
+    "Galleta de avena y pasas",
+    "Oatmeal raisin cookie",
+    "Biscoito de aveia e passas"
+   ],
+   "p": 1800,
+   "g": 5,
+   "on": true
+  }
+ ]
+}

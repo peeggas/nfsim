@@ -1,10 +1,20 @@
 import type { NextConfig } from "next";
 
-// Las páginas HTML que ya existían (landing, demo, NFSim Pro y la carta de Café Meridiano)
-// viven en /public y se entregan con URLs limpias desde rutas en app/ (ver lib/estatico.ts).
+// Las pantallas son las de la Suite (suite/src), compiladas a /public y entregadas con URLs limpias
+// desde rutas en app/ (ver lib/estatico.ts). Las direcciones antiguas llevan a su equivalente.
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/index.html", destination: "/", permanent: true }];
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/login", destination: "/ingresar", permanent: true },
+      { source: "/logout", destination: "/salir", permanent: false },
+      { source: "/ingresar/:path+", destination: "/ingresar", permanent: false },
+      { source: "/ingresar.html", destination: "/ingresar", permanent: true },
+      { source: "/NFSim-Pro.html", destination: "/panel", permanent: true },
+      { source: "/carta-cafeteria.html", destination: "/carta", permanent: true },
+      { source: "/locales/:path*", destination: "/ingresar", permanent: false },
+      { source: "/admin/:path*", destination: "/ingresar", permanent: false },
+    ];
   },
 };
 

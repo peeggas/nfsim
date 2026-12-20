@@ -13,7 +13,7 @@
   "build": {
     "command": "npx opennextjs-cloudflare build"
   },
-  // Variables públicas. Las claves (SUPABASE_SECRET_KEY, CAFE_STAFF_KEY) van como secretos en Cloudflare.
+  // Variables públicas. La clave SUPABASE_SECRET_KEY va como secreto en Cloudflare.
   "vars": {
     "SUPABASE_URL": "https://fknozqmypdocdlytywkw.supabase.co"
   },

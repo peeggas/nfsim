@@ -95,7 +95,7 @@ begin
   if v_ok then
     select e.rut into v_rut_empresa from empresas e
      where e.id = coalesce(u.empresa_id, (select l.empresa_id from locales l where l.id = u.local_id));
-    v_ok := v_rut is not null and (v_rut = u.rut or v_rut = v_rut_empresa) and u.activo;
+    v_ok := coalesce(v_rut is not null and (v_rut = u.rut or v_rut = v_rut_empresa) and u.activo, false);
   end if;
 
   insert into intentos_acceso(correo, exito) values (v_correo, v_ok);

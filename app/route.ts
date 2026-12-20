@@ -1,3 +1,4 @@
 import { paginaEstatica } from "@/lib/estatico";
 
-export const GET = (req: Request) => paginaEstatica(req, "/landing.html");
+/** Portada de nfsim.cl. */
+export const GET = (req: Request) => paginaEstatica(req, "/portada.html");

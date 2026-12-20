@@ -1,6 +1,5 @@
 // Sesión firmada (HMAC-SHA256) en una cookie httpOnly. Funciona igual en el proxy y en el servidor.
 // La clave de firma sale de NFSIM_SESSION_SECRET o, si no existe, de SUPABASE_SECRET_KEY.
-// Sin ninguna de las dos (modo de prueba en memoria) se usa una clave fija de desarrollo.
 import type { Rol, Sesion } from "@/types";
 import { ROLES } from "@/types";
 
@@ -17,9 +16,8 @@ const enc = new TextEncoder();
 let claveCache: { secreto: string; key: Promise<CryptoKey> } | null = null;
 
 function clave(): Promise<CryptoKey> {
-  const secreto = process.env.NFSIM_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY ||
-    (process.env.NODE_ENV !== "production" || process.env.NFSIM_MODO_PRUEBA === "1" ? "nfsim-solo-desarrollo" : "");
-  // En producción sin clave secreta no se firman ni se aceptan sesiones.
+  const secreto = process.env.NFSIM_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY || "";
+  // Sin clave secreta no se firman ni se aceptan sesiones.
   if (!secreto) return Promise.reject(new Error("Falta NFSIM_SESSION_SECRET o SUPABASE_SECRET_KEY."));
   if (claveCache?.secreto !== secreto) {
     claveCache = {

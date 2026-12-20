@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "NFSIM.cl", template: "%s · NFSIM.cl" },
+  title: { default: "NFSim", template: "%s · NFSim" },
   description: "Menú digital por mesa, cocina y meseros para locales gastronómicos.",
 };
 
