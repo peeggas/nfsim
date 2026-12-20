@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { repo } from "@/lib/data/repo";
 import { resumenLocal } from "@/lib/data/queries";
-import { getSesion } from "@/lib/auth/servidor";
+import { redirect } from "next/navigation";
+import { requerirSesion } from "@/lib/auth/servidor";
 import { BarraSuperior } from "@/components/BarraSuperior";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { Encabezado, LocalBadge, Stat, Estrellas } from "@/components/ui";
@@ -12,10 +13,14 @@ import type { ResumenLocal } from "@/types";
 export const metadata = { title: "Locales" };
 export const dynamic = "force-dynamic";
 
-// DASHBOARD - LOCALES: selector y resumen multi-sucursal (solo admin, lo asegura proxy.ts).
+// DASHBOARD - LOCALES: resumen de todos los locales (admin de NFSim) o de los de su empresa (dueño).
 export default async function LocalesPage() {
-  const sesion = await getSesion();
-  const locales = await repo.listarLocales();
+  const sesion = await requerirSesion();
+  if (sesion.demo) redirect(`/locales/${sesion.locales[0]}`);
+  const admin = sesion.rol === "admin";
+  const locales = admin
+    ? await repo.listarLocales()
+    : (await repo.listarLocales(sesion.empresa_id ? { empresaId: sesion.empresa_id } : {})).filter((l) => sesion.locales.includes(l.id));
   const resumenes = (await Promise.all(locales.map((l) => resumenLocal(l.id)))).filter((r): r is ResumenLocal => !!r);
 
   const ventas = resumenes.reduce((s, r) => s + r.ventasHoy, 0);
@@ -26,11 +31,18 @@ export default async function LocalesPage() {
   return (
     <>
       <BarraSuperior sesion={sesion}>
-        <span className="truncate text-sm font-semibold text-muted">Todos los locales</span>
+        <span className="truncate text-sm font-semibold text-muted">{admin ? "Todos los clientes" : "Tus locales"}</span>
       </BarraSuperior>
       <AutoRefresh ms={15_000} />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <Encabezado titulo="Locales" texto="Resumen de hoy en todas las sucursales. Elige un local para ver su operación." />
+        <Encabezado
+          titulo={admin ? "Locales" : "Tus locales"}
+          texto={admin ? "Resumen de hoy en los locales de todos tus clientes. Elige un local para ver su operación." : "Resumen de hoy en tus sucursales. Elige un local para ver su operación."}
+          acciones={admin ? <Link href="/admin" className="btn btn-primary">Clientes y cuentas</Link> : undefined}
+        />
+        {!resumenes.length ? (
+          <p className="panel text-muted">{admin ? "Aún no tienes clientes. Crea el primero en Clientes y cuentas." : "Tu empresa aún no tiene locales activos."}</p>
+        ) : null}
 
         <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Totales de hoy">
           <Stat label="Ventas de hoy" valor={formatoCLP(ventas)} detalle={`${locales.length} locales`} />
@@ -68,6 +80,9 @@ export default async function LocalesPage() {
                   <Link href={rutaDe(r.local.id, "cocina")} className="btn btn-outline">Cocina</Link>
                   <Link href={rutaDe(r.local.id, "mesero")} className="btn btn-outline">Mesero</Link>
                   <Link href={rutaDe(r.local.id, "menu")} className="btn btn-outline">Menú</Link>
+                  {admin && r.local.empresa_id ? (
+                    <Link href={`/admin/${r.local.empresa_id}`} className="btn btn-ghost">Cliente</Link>
+                  ) : null}
                 </div>
               </li>
             );

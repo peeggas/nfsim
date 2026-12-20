@@ -1,3 +1,4 @@
+import { esGestor } from "@/lib/auth/permisos";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { repo } from "@/lib/data/repo";
@@ -18,7 +19,7 @@ export default async function MenuPage({
   const [local, platos, sesion] = await Promise.all([repo.obtenerLocal(localId), repo.listarPlatos(localId), getSesion()]);
   if (!local || !sesion) notFound();
 
-  if (sesion.rol === "admin" && vista !== "publica") {
+  if (esGestor(sesion) && vista !== "publica") {
     return (
       <>
         <Encabezado
@@ -34,7 +35,7 @@ export default async function MenuPage({
   const modo = sesion.rol === "cliente" ? "pedido" : "consulta";
   return (
     <>
-      {sesion.rol === "admin" ? (
+      {esGestor(sesion) ? (
         <p className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-primary-soft px-4 py-2 text-sm font-semibold text-primary">
           Vista previa de la carta pública. Los clientes la abren con el QR de su mesa.
           <Link href={`/locales/${localId}/menu`} className="underline">Volver a la gestión</Link>

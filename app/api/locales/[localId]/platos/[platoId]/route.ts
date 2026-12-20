@@ -1,5 +1,5 @@
 import { repo } from "@/lib/data/repo";
-import { getSesion } from "@/lib/auth/servidor";
+import { getSesion, accesoAlLocal } from "@/lib/auth/servidor";
 import { PUEDE_ACCION } from "@/lib/auth/permisos";
 import { error, leerJSON, manejar, ok } from "@/lib/api";
 
@@ -9,7 +9,8 @@ type Ctx = { params: Promise<{ localId: string; platoId: string }> };
 export async function PATCH(req: Request, { params }: Ctx) {
   return manejar(async () => {
     const { localId, platoId } = await params;
-    if (!PUEDE_ACCION.editarCarta(await getSesion())) return error("Solo el admin edita la carta.", 403);
+    const sesion = await getSesion();
+    if (!PUEDE_ACCION.editarCarta(sesion) || !accesoAlLocal(sesion, localId)) return error("Solo el dueño del local edita la carta.", 403);
     const { disponible } = await leerJSON<{ disponible: boolean }>(req);
     if (typeof disponible !== "boolean") return error("Falta el campo disponible.");
     const plato = await repo.cambiarDisponible(localId, platoId, disponible);

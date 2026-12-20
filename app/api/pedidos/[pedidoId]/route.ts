@@ -7,15 +7,17 @@ import type { EstadoPedido, Rol } from "@/types";
 type Ctx = { params: Promise<{ pedidoId: string }> };
 
 /** Cambios de estado que puede hacer cada rol (desde → hacia). */
+const GESTION: Partial<Record<EstadoPedido, EstadoPedido[]>> = {
+  pendiente: ["cocinando", "listo", "entregado"],
+  cocinando: ["pendiente", "listo", "entregado"],
+  listo: ["cocinando", "entregado"],
+  entregado: ["listo"],
+};
 const TRANSICIONES: Record<Exclude<Rol, "cliente">, Partial<Record<EstadoPedido, EstadoPedido[]>>> = {
   cocina: { pendiente: ["cocinando"], cocinando: ["listo", "pendiente"], listo: ["cocinando"] },
   mesero: { listo: ["entregado"], entregado: ["listo"] },
-  admin: {
-    pendiente: ["cocinando", "listo", "entregado"],
-    cocinando: ["pendiente", "listo", "entregado"],
-    listo: ["cocinando", "entregado"],
-    entregado: ["listo"],
-  },
+  admin: GESTION,
+  dueno: GESTION,
 };
 
 // PATCH /api/pedidos/:pedidoId  { estado }

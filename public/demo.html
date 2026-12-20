@@ -457,7 +457,10 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
 <div class="wrap">
   <header class="top">
     <a class="mark" href="/">NF<i>Sim</i></a>
-    <a class="btn small" href="/">Volver a la landing</a>
+    <span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <a class="btn small" href="/">Volver a la landing</a>
+      <a class="btn small solid" href="/demo/panel">Ver el panel en vivo</a>
+    </span>
   </header>
   <main>
     <p class="eyebrow">Demo</p>
@@ -518,6 +521,48 @@ footer{padding-block:44px 120px;color:var(--muted);font-size:14px;border-top:1px
     </details>
   </main>
 </div>
+<style>
+/* Aviso de conexión con el panel demo (cuando el menú se abre desde el QR del panel). */
+.panel-vivo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:10px 16px;border-radius:999px;background:#12161c;color:#fff;font:600 14px/1.3 "Instrument Sans",system-ui,sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.panel-vivo .punto{width:9px;height:9px;flex:none;border-radius:50%;background:#3ccf8e;box-shadow:0 0 0 0 rgba(60,207,142,.6);animation:vivo 1.8s infinite}
+.panel-vivo.error{background:#b42318}.panel-vivo.error .punto{background:#fff;animation:none}
+@keyframes vivo{70%{box-shadow:0 0 0 8px rgba(60,207,142,0)}100%{box-shadow:0 0 0 0 rgba(60,207,142,0)}}
+@media (prefers-reduced-motion:reduce){.panel-vivo .punto{animation:none}}
+</style>
+<script>
+// Conexión con el panel demo en vivo: /demo?d=demo-xxxx&mesa=4 (lo abre el QR del panel).
+// Cada pedido, llamado al mesero o cuenta también se envía a ese local de la demo.
+(function conectarPanel() {
+  const q = new URLSearchParams(location.search);
+  const local = q.get("d");
+  if (!local || !/^demo-[a-z0-9]{4,16}$/.test(local)) return;
+  const mesa = Math.min(99, Math.max(1, parseInt(q.get("mesa") || "4", 10) || 4));
+  const aviso = document.createElement("div");
+  aviso.className = "panel-vivo";
+  aviso.setAttribute("role", "status");
+  aviso.innerHTML = '<span class="punto" aria-hidden="true"></span><span class="txt"></span>';
+  const txt = aviso.querySelector(".txt");
+  const decir = (m, error) => { txt.textContent = m; aviso.classList.toggle("error", !!error); };
+  decir("Conectado a tu panel demo · Mesa " + mesa);
+  document.addEventListener("DOMContentLoaded", () => document.body.appendChild(aviso));
+  if (document.body) document.body.appendChild(aviso);
+  const LISTO = { pedido: "Pedido enviado a tu panel", mesero: "Llamado al mesero enviado a tu panel", cuenta: "Cuenta pedida en tu panel" };
+  window.nfsimDemo = {
+    mesa,
+    enviar(t, menu) {
+      const cuerpo = { tipo: t.kind, mesa, ext: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)) };
+      if (t.kind === "pedido") {
+        cuerpo.items = t.items.map(i => ({ nombre: i.name, cantidad: i.qty, precio: (menu.find(d => d.name === i.name) || {}).price || 0 }));
+      }
+      decir("Enviando a tu panel…");
+      fetch("/api/demo/" + local + "/evento", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) })
+        .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
+        .then(({ ok, j }) => decir(ok ? (LISTO[t.kind] || "Enviado a tu panel") + " ✓" : (j.error || "No se pudo enviar a tu panel."), !ok))
+        .catch(() => decir("Sin conexión. Revisa tu internet e intenta de nuevo.", true));
+    }
+  };
+})();
+</script>
 <script>
 // Reseña en Google del local: reemplaza TU_PLACE_ID por el de la ficha del local.
 const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=TU_PLACE_ID";
@@ -531,12 +576,17 @@ const fmt = n => "$" + n.toLocaleString("es-CL");
     { id: "cafe", name: "Café americano", price: 2200 },
     { id: "torta", name: "Torta de la casa", price: 3900 }
   ];
-  const TABLE = "Mesa 7";
+  const TABLE = "Mesa " + (window.nfsimDemo ? window.nfsimDemo.mesa : 7);
   const cart = {};
   let view = "menu";
   let rating = 0;
   let consumed = 0; // total de pedidos ya enviados a cocina en esta mesa
   const tickets = [];
+  // Conectado al panel demo: lo que llega a esta cocina también va al panel.
+  if (window.nfsimDemo) {
+    const agregar = tickets.unshift.bind(tickets);
+    tickets.unshift = (t) => { window.nfsimDemo.enviar(t, MENU); return agregar(t); };
+  }
   const screen = document.getElementById("screen");
   const ticketsBox = document.getElementById("tickets");
 

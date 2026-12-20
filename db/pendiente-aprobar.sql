@@ -1,0 +1,4 @@
+-- Cambios que esperan aprobación en Supabase (migración "nfsim_cuentas_datos").
+-- 1) Datos de prueba de cuentas y demo: ver db/seed-cuentas.sql (incluye borrar el admin ficticio u-admin).
+-- 2) Bloqueo tras 8 intentos: contar por orden de intento (id) y no por hora.
+--    Reemplaza nfsim_login con la versión de db/cuentas.sql.

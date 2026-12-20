@@ -16,6 +16,20 @@ export interface Local {
   estado: EstadoLocal;
   /** Número de mesas del local (para el estado de mesas del dashboard). */
   mesas: number;
+  /** Empresa (cliente de NFSim) dueña del local. null en la demo. */
+  empresa_id?: ID | null;
+  /** Local temporal de la demo en vivo: se borra solo en `demo_expira`. */
+  es_demo?: boolean;
+  demo_expira?: ISODate | null;
+}
+
+// ---------------------------------------------------------------- Empresas (clientes de NFSim)
+export interface Empresa {
+  id: ID;
+  nombre: string;
+  /** Normalizado, sin puntos ni guion: 76354771K. */
+  rut: string;
+  created_at: ISODate;
 }
 
 // ---------------------------------------------------------------- Platos
@@ -85,26 +99,61 @@ export interface SolicitudMesa {
 }
 
 // ---------------------------------------------------------------- Usuarios y roles
-export const ROLES = ["admin", "cocina", "mesero", "cliente"] as const;
+// admin: NFSim, ve todos los clientes. dueno: su empresa y sus locales.
+// cocina y mesero: un local. cliente: la persona en la mesa (entra por QR, sin cuenta).
+export const ROLES = ["admin", "dueno", "cocina", "mesero", "cliente"] as const;
 export type Rol = (typeof ROLES)[number];
+export type RolCuenta = Exclude<Rol, "cliente">;
 
 export interface Usuario {
   id: ID;
   nombre: string;
-  rol: Exclude<Rol, "cliente">;
-  /** null para un admin/dueño con acceso a todos sus locales. */
+  rol: RolCuenta;
+  /** Local del equipo (cocina, mesero). null para admin y dueños. */
   local_id: ID | null;
+  correo?: string | null;
+  rut?: string | null;
+  /** Empresa del dueño. */
+  empresa_id?: ID | null;
+  activo?: boolean;
+  debe_cambiar_clave?: boolean;
+  ultimo_acceso?: ISODate | null;
 }
 
-/** Sesión guardada en la cookie (mock). Con Supabase Auth sale del JWT. */
+/** Lo que la base de datos devuelve al iniciar sesión o revisar una cuenta. */
+export interface EstadoUsuario {
+  id: ID;
+  nombre: string;
+  rol: RolCuenta;
+  correo: string | null;
+  rut: string | null;
+  empresa_id: ID | null;
+  local_id: ID | null;
+  activo: boolean;
+  debe_cambiar_clave: boolean;
+  version_sesion: number;
+  /** Locales que puede ver (vacío para admin, que ve todos). */
+  locales: ID[];
+}
+
+/** Sesión firmada guardada en la cookie. */
 export interface Sesion {
   rol: Rol;
   usuario_id: ID | null;
   nombre: string;
-  /** Local al que está limitado el rol. null solo para admin. */
+  /** Local al que está limitado el rol (cocina, mesero, cliente). */
   local_id: ID | null;
+  /** Locales que puede ver un dueño. */
+  locales: ID[];
+  empresa_id: ID | null;
   /** Mesa del cliente que entró por QR. */
   mesa?: number;
+  /** Visitante de la demo en vivo. */
+  demo?: boolean;
+  /** Entró con una clave temporal: debe crear la suya. */
+  cambiarClave?: boolean;
+  /** Versión de la cuenta: si cambia la contraseña, las sesiones antiguas dejan de valer. */
+  version?: number;
 }
 
 // ---------------------------------------------------------------- Vistas derivadas

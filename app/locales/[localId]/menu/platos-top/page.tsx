@@ -1,3 +1,4 @@
+import { esGestor } from "@/lib/auth/permisos";
 import { notFound } from "next/navigation";
 import { repo } from "@/lib/data/repo";
 import { rankingPlatos } from "@/lib/data/queries";
@@ -14,7 +15,7 @@ export default async function PlatosTopPage({ params }: { params: Promise<{ loca
   const [local, sesion] = await Promise.all([repo.obtenerLocal(localId), getSesion()]);
   if (!local) notFound();
   const ranking = await rankingPlatos(localId);
-  const admin = sesion?.rol === "admin";
+  const admin = esGestor(sesion);
   const max = ranking[0]?.unidades ?? 1;
   const unidades = ranking.reduce((s, r) => s + r.unidades, 0);
   const ingresos = ranking.reduce((s, r) => s + r.ingresos, 0);

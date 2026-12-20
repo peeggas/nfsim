@@ -5,12 +5,17 @@
 //   - Sakura Ñuñoa: los sushis y platos principales de la demo.
 
 import type {
-  Local, Plato, Pedido, PedidoItem, Resena, SolicitudMesa, Usuario, EstadoPedido, Rating,
+  Empresa, Local, Plato, Pedido, PedidoItem, Resena, SolicitudMesa, Usuario, EstadoPedido, Rating,
 } from "@/types";
 
 export interface DatosMock {
+  empresas: Empresa[];
   locales: Local[];
   usuarios: Usuario[];
+  /** Hash de la contraseña por usuario (pbkdf2$iteraciones$sal$hash). */
+  claves: Record<string, string>;
+  versiones: Record<string, number>;
+  intentos: { correo: string; exito: boolean; t: number }[];
   platos: Plato[];
   pedidos: Pedido[];
   pedidoItems: PedidoItem[];
@@ -18,26 +23,51 @@ export interface DatosMock {
   solicitudes: SolicitudMesa[];
 }
 
-export const locales: Local[] = [
-  { id: "casa-oliva", nombre: "Casa Oliva", direccion: "Av. Italia 1180, Providencia", estado: "abierto", mesas: 12 },
-  { id: "cafe-meridiano", nombre: "Café Meridiano", direccion: "Merced 340, Santiago Centro", estado: "abierto", mesas: 20 },
-  { id: "sakura-nunoa", nombre: "Sakura Ñuñoa", direccion: "Irarrázaval 3050, Ñuñoa", estado: "pausado", mesas: 8 },
+export const empresas: Empresa[] = [
+  { id: "emp-grupo-oliva", nombre: "Grupo Oliva SpA (prueba)", rut: "76354771K", created_at: "2026-11-02T12:00:00.000Z" },
+  { id: "emp-sakura", nombre: "Sakura Ñuñoa SpA (prueba)", rut: "77102338K", created_at: "2026-11-20T12:00:00.000Z" },
 ];
 
-export const usuarios: Usuario[] = [
-  { id: "u-admin", nombre: "Martín Silva", rol: "admin", local_id: null },
-  { id: "u-cocina-oliva", nombre: "Cocina Casa Oliva", rol: "cocina", local_id: "casa-oliva" },
-  { id: "u-mesero-ana", nombre: "Ana Rojas", rol: "mesero", local_id: "casa-oliva" },
-  { id: "u-mesero-diego", nombre: "Diego Muñoz", rol: "mesero", local_id: "casa-oliva" },
-  { id: "u-cocina-meridiano", nombre: "Cocina Café Meridiano", rol: "cocina", local_id: "cafe-meridiano" },
-  { id: "u-mesero-sofia", nombre: "Sofía Pérez", rol: "mesero", local_id: "cafe-meridiano" },
-  { id: "u-cocina-sakura", nombre: "Cocina Sakura", rol: "cocina", local_id: "sakura-nunoa" },
-  { id: "u-mesero-kenji", nombre: "Kenji Tapia", rol: "mesero", local_id: "sakura-nunoa" },
+export const locales: Local[] = [
+  { id: "casa-oliva", nombre: "Casa Oliva", direccion: "Av. Italia 1180, Providencia", estado: "abierto", mesas: 12, empresa_id: "emp-grupo-oliva" },
+  { id: "cafe-meridiano", nombre: "Café Meridiano", direccion: "Merced 340, Santiago Centro", estado: "abierto", mesas: 20, empresa_id: "emp-grupo-oliva" },
+  { id: "sakura-nunoa", nombre: "Sakura Ñuñoa", direccion: "Irarrázaval 3050, Ñuñoa", estado: "pausado", mesas: 8, empresa_id: "emp-sakura" },
+  // Plantilla de la demo en vivo: no aparece en los listados. Cada visita recibe una copia.
+  { id: "demo-plantilla", nombre: "Tu Restaurante (demo)", direccion: "Local de ejemplo", estado: "abierto", mesas: 12, empresa_id: null, es_demo: true, demo_expira: null },
 ];
+
+const cuenta = (u: Omit<Usuario, "activo" | "debe_cambiar_clave">, cambiar = false): Usuario =>
+  ({ ...u, activo: true, debe_cambiar_clave: cambiar, ultimo_acceso: null });
+
+// En modo de prueba todas las cuentas usan la contraseña "prueba1234".
+// El RUT para entrar es el de la empresa (o el personal, si la cuenta tiene uno).
+export const usuarios: Usuario[] = [
+  cuenta({ id: "u-admin", nombre: "Martín Silva", rol: "admin", local_id: null, correo: "admin@nfsim.test", rut: "123456785", empresa_id: null }),
+  cuenta({ id: "u-dueno-oliva", nombre: "Paula Oliva", rol: "dueno", local_id: null, correo: "paula@grupooliva.test", rut: "154826300", empresa_id: "emp-grupo-oliva" }),
+  cuenta({ id: "u-dueno-sakura", nombre: "Hiro Tanaka", rol: "dueno", local_id: null, correo: "hiro@sakura.test", rut: "169032742", empresa_id: "emp-sakura" }),
+  cuenta({ id: "u-cocina-oliva", nombre: "Cocina Casa Oliva", rol: "cocina", local_id: "casa-oliva", correo: "cocina@casaoliva.test" }),
+  cuenta({ id: "u-mesero-ana", nombre: "Ana Rojas", rol: "mesero", local_id: "casa-oliva", correo: "ana@casaoliva.test" }),
+  cuenta({ id: "u-mesero-diego", nombre: "Diego Muñoz", rol: "mesero", local_id: "casa-oliva", correo: "diego@casaoliva.test" }, true),
+  cuenta({ id: "u-cocina-meridiano", nombre: "Cocina Café Meridiano", rol: "cocina", local_id: "cafe-meridiano", correo: "cocina@cafemeridiano.test" }),
+  cuenta({ id: "u-mesero-sofia", nombre: "Sofía Pérez", rol: "mesero", local_id: "cafe-meridiano", correo: "sofia@cafemeridiano.test" }),
+  cuenta({ id: "u-cocina-sakura", nombre: "Cocina Sakura", rol: "cocina", local_id: "sakura-nunoa", correo: "cocina@sakura.test" }),
+  cuenta({ id: "u-mesero-kenji", nombre: "Kenji Tapia", rol: "mesero", local_id: "sakura-nunoa", correo: "kenji@sakura.test" }),
+];
+
+/** "prueba1234" con PBKDF2-SHA256 (solo modo de prueba; en Supabase se usa bcrypt). */
+export const CLAVE_PRUEBA_HASH = "pbkdf2$50000$bmZzaW0tc2VtaWxsYS0wMQ==$1zGPXvqZC60wIBXSq79U5ZDIiP2PVCjvaR6Z9fDaTAw=";
 
 type FilaPlato = [nombre: string, precio: number, descripcion?: string];
 
 const cartas: Record<string, Record<string, FilaPlato[]>> = {
+  // Los mismos platos del menú de /demo (los de la cinta y la órbita se crean al pedirlos).
+  "demo-plantilla": {
+    "Para picar": [["Empanada de pino", 3500], ["Papas fritas", 3900]],
+    "Sándwiches": [["Churrasco italiano", 8900]],
+    "Fondos": [["Pastel de choclo", 9900]],
+    "Bebidas y café": [["Café americano", 2200], ["Limonada menta jengibre", 2900]],
+    "Postres": [["Torta de la casa", 3900]],
+  },
   "casa-oliva": {
     Entradas: [
       ["Ceviche de la casa", 10900, "Reineta, leche de tigre, camote y choclo."],
@@ -180,7 +210,7 @@ export function crearDatosIniciales(ahora = new Date()): DatosMock {
     }
   }
 
-  for (const local of locales) {
+  for (const local of locales.filter((l) => !l.es_demo)) {
     // Historial del día (entregado), cada 12–25 minutos desde hace ~9 horas.
     const historial = local.estado === "pausado" ? 10 : 26;
     for (let k = 0, t = 540; k < historial; k++, t -= 12 + Math.floor(rand() * 13)) {
@@ -208,7 +238,7 @@ export function crearDatosIniciales(ahora = new Date()): DatosMock {
     [5, ""],
   ];
   let nRes = 0;
-  for (const local of locales) {
+  for (const local of locales.filter((l) => !l.es_demo)) {
     const carta = platos.filter((p) => p.local_id === local.id);
     comentarios.forEach(([rating, comentario], i) => {
       resenas.push({
@@ -229,8 +259,12 @@ export function crearDatosIniciales(ahora = new Date()): DatosMock {
   ];
 
   return {
+    empresas: structuredClone(empresas),
     locales: structuredClone(locales),
     usuarios: structuredClone(usuarios),
+    claves: Object.fromEntries(usuarios.map((u) => [u.id, CLAVE_PRUEBA_HASH])),
+    versiones: Object.fromEntries(usuarios.map((u) => [u.id, 1])),
+    intentos: [],
     platos,
     pedidos,
     pedidoItems,

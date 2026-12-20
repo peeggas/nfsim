@@ -32,7 +32,8 @@ export const ETIQUETA_ESTADO: Record<EstadoPedido, string> = {
 };
 
 export const ETIQUETA_ROL: Record<Rol, string> = {
-  admin: "Admin / Dueño",
+  admin: "Administrador NFSim",
+  dueno: "Dueño",
   cocina: "Cocina",
   mesero: "Mesero",
   cliente: "Cliente (QR)",
@@ -42,3 +43,8 @@ export const ETIQUETA_SOLICITUD: Record<TipoSolicitud, string> = {
   mesero: "Llama al mesero",
   cuenta: "Pide la cuenta",
 };
+
+/** "19 dic 20:15" en la hora de Chile. */
+export const fechaCorta = (iso: string) =>
+  new Intl.DateTimeFormat("es-CL", { timeZone: ZONA, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .format(new Date(iso)).replace(",", "").replace(".", "");

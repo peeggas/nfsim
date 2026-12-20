@@ -136,3 +136,27 @@ Cloudflare ejecuta `npx wrangler deploy`, que antes compila con `npx opennextjs-
 - Sin `SUPABASE_SECRET_KEY` la aplicación usa datos de prueba en memoria, que en Cloudflare
   no se comparten entre servidores: no sirve para uso real.
 - Probar como en Cloudflare: `npm run preview` (requiere `.dev.vars` con las mismas claves).
+
+## Cuentas e inicio de sesión
+
+- `/ingresar`: RUT (de la empresa o personal), correo y contraseña. Página aparte de la landing.
+- Roles: **admin** (NFSim, ve todos los clientes), **dueño** (su empresa y sus locales),
+  **cocina** y **mesero** (un local). El cliente en la mesa entra por QR, sin cuenta.
+- El admin crea clientes en `/admin`: empresa (RUT), primer local y cuenta del dueño con una
+  **clave temporal** que se muestra una sola vez. Al entrar, la persona crea su propia contraseña.
+- El dueño crea las cuentas de su cocina y meseros en `/locales/<local>/equipo`.
+- Contraseñas: bcrypt dentro de Supabase (`db/cuentas.sql`). Ocho intentos fallidos bloquean el
+  correo por 15 minutos. Cambiar la contraseña o desactivar una cuenta cierra sus sesiones.
+- La sesión es una cookie firmada (HMAC) con `NFSIM_SESSION_SECRET` o, si no existe, con
+  `SUPABASE_SECRET_KEY`.
+- Modo de prueba (sin Supabase): todas las cuentas usan la contraseña `prueba1234`.
+  Admin: RUT 12.345.678-5, `admin@nfsim.test`. Dueña de Grupo Oliva: RUT 76.354.771-K,
+  `paula@grupooliva.test`.
+
+## Demo en vivo
+
+- `/demo/panel` crea un local de demo solo para esa visita (copia de `demo-plantilla`, con
+  ventas de ejemplo) y abre su dashboard. Se borra a las 24 horas.
+- El QR del panel abre `/demo?d=<local>&mesa=4`: el menú de la demo envía pedidos, llamados al
+  mesero y cuentas a ese local (`/api/demo/<local>/evento`). Los platos de la cinta y la órbita
+  se agregan a la carta de la demo cuando se piden.
