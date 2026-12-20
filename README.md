@@ -149,7 +149,8 @@ Cloudflare ejecuta `npx wrangler deploy`, que antes compila con `npx opennextjs-
   correo por 15 minutos. Cambiar la contraseña o desactivar una cuenta cierra sus sesiones.
 - La sesión es una cookie firmada (HMAC) con `NFSIM_SESSION_SECRET` o, si no existe, con
   `SUPABASE_SECRET_KEY`.
-- Modo de prueba (sin Supabase): todas las cuentas usan la contraseña `prueba1234`.
+- Modo de prueba (sin Supabase, solo en `npm run dev` o con `NFSIM_MODO_PRUEBA=1`):
+  todas las cuentas usan la contraseña `prueba1234`. En producción sin Supabase nadie puede entrar.
   Admin: RUT 12.345.678-5, `admin@nfsim.test`. Dueña de Grupo Oliva: RUT 76.354.771-K,
   `paula@grupooliva.test`.
 

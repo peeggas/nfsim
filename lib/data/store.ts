@@ -196,6 +196,9 @@ export const memoria: Repositorio = {
     return estadoDe(u, d);
   },
   async acceder(correo, rut, clave) {
+    // Las cuentas de prueba (clave "prueba1234") solo funcionan fuera de producción o con
+    // NFSIM_MODO_PRUEBA=1. Si el sitio publicado no tiene Supabase, nadie puede entrar.
+    if (process.env.NODE_ENV === "production" && process.env.NFSIM_MODO_PRUEBA !== "1") return { error: "credenciales" };
     const d = db();
     const c = correo.trim().toLowerCase();
     const desde = Math.max(Date.now() - 15 * 60_000, ...d.intentos.filter((i) => i.correo === c && i.exito).map((i) => i.t));

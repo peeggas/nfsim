@@ -17,7 +17,10 @@ const enc = new TextEncoder();
 let claveCache: { secreto: string; key: Promise<CryptoKey> } | null = null;
 
 function clave(): Promise<CryptoKey> {
-  const secreto = process.env.NFSIM_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY || "nfsim-solo-desarrollo";
+  const secreto = process.env.NFSIM_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY ||
+    (process.env.NODE_ENV !== "production" || process.env.NFSIM_MODO_PRUEBA === "1" ? "nfsim-solo-desarrollo" : "");
+  // En producción sin clave secreta no se firman ni se aceptan sesiones.
+  if (!secreto) return Promise.reject(new Error("Falta NFSIM_SESSION_SECRET o SUPABASE_SECRET_KEY."));
   if (claveCache?.secreto !== secreto) {
     claveCache = {
       secreto,

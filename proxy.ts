@@ -47,7 +47,11 @@ export async function proxy(req: NextRequest) {
     const limpia = req.nextUrl.clone();
     limpia.searchParams.delete("mesa");
     const res = NextResponse.redirect(limpia);
-    res.cookies.set(COOKIE_SESION, await codificarSesion(sesion), opcionesCookie(req.headers.get("host")));
+    try {
+      res.cookies.set(COOKIE_SESION, await codificarSesion(sesion), opcionesCookie(req.headers.get("host")));
+    } catch {
+      return NextResponse.redirect(new URL("/ingresar", req.url)); // sitio sin clave de sesión configurada
+    }
     return res;
   }
 
